@@ -1,7 +1,6 @@
 #include <dolphin.h>
 #include <dolphin/ax.h>
 #include <dolphin/axfx.h>
-#include "fake_tgmath.h"
 
 #include "__axfx.h"
 
