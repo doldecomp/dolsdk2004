@@ -1,7 +1,6 @@
 #include <dolphin.h>
 #include <dolphin/ax.h>
 #include <dolphin/axfx.h>
-#include "fake_tgmath.h"
 
 #include "__axfx.h"
 
@@ -23,7 +22,7 @@ static void DLsetdelay(AXFX_REVSTD_DELAYLINE* dl, s32 lag) {
 }
 
 static int DLcreate(AXFX_REVSTD_DELAYLINE* dl, s32 max_length) {
-    dl->length = (max_length * 4);
+    dl->length = (max_length << 2);
     dl->inputs = __AXFXAlloc(max_length * 4);
 	ASSERTMSGLINE(49, dl->inputs, "Can't allocate the memory.");
 	if (dl->inputs == NULL) {
@@ -42,7 +41,6 @@ static void DLdelete(AXFX_REVSTD_DELAYLINE* dl) {
     __AXFXFree(dl->inputs);
 }
 
-// NONMATCHING RELEASE - regalloc
 static int ReverbSTDCreate(AXFX_REVSTD_WORK* rv, f32 coloration, f32 time, f32 mix, f32 damping, f32 predelay) {
     u8 i;
     u8 k;
